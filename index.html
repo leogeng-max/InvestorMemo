@@ -1,0 +1,1884 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mogo — Buy Gate / Investor Memo (ATZ.TO)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+button{ background:transparent; border:none; color:inherit; font:inherit; cursor:pointer; text-align:inherit; -webkit-tap-highlight-color:transparent; }
+
+:root{
+  /* palette */
+  --c-200:#E3E2E2;
+  --c-400:#C7C7C7;
+  --c-600:#A7A7A7;
+  --c-700:#929292;
+  --c-800:#565B5E;
+  --c-900:#232627;
+  --c-1000:#1C1C1C;
+  --c-black:#000000;
+  --c-white:#FFFFFF;
+  --c-stage:#0A0A0A;
+
+  /* spacing */
+  --s4:4px; --s8:8px; --s12:12px; --s16:16px; --s20:20px;
+  --s24:24px; --s32:32px; --s40:40px; --s48:48px; --s64:64px; --s80:80px;
+
+  --font:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  --ease:cubic-bezier(0.32,0.72,0,1);
+}
+
+html, body { height:100%; }
+body{
+  background:var(--c-stage);
+  background-image:
+    radial-gradient(60vmax 50vmax at -10% -20%, rgba(255,255,255,0.04), transparent 60%),
+    radial-gradient(50vmax 40vmax at 110% 110%, rgba(255,255,255,0.03), transparent 60%);
+  color:var(--c-200);
+  font-family:var(--font);
+  font-feature-settings:"ss01","cv11";
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow:hidden;
+}
+
+/* ───────── type ramp ───────── */
+.t-h1{ font-size:22px; font-weight:400; line-height:1.18; letter-spacing:-0.06em; }
+.t-h2{ font-size:18px; font-weight:400; line-height:1.2; letter-spacing:-0.02em; }
+.t-bxl{ font-size:17px; font-weight:400; line-height:1.32; letter-spacing:-0.02em; }
+.t-blg{ font-size:15px; font-weight:400; line-height:1.32; letter-spacing:-0.02em; }
+.t-bmd{ font-size:14px; font-weight:400; line-height:1.32; letter-spacing:-0.02em; }
+.t-bsm{ font-size:13px; font-weight:400; line-height:1.32; letter-spacing:-0.02em; }
+.t-bxs{ font-size:11px; font-weight:400; line-height:1.32; letter-spacing:-0.02em; }
+.t-typmd{ font-size:14px; font-weight:500; line-height:1.32; letter-spacing:-0.02em; }
+.t-typsm{ font-size:13px; font-weight:500; line-height:1.32; letter-spacing:-0.02em; }
+.t-cta{ font-size:15px; font-weight:400; line-height:1.32; letter-spacing:-0.02em; }
+.t-d2xl{ font-size:40px; font-weight:300; line-height:1; letter-spacing:-0.06em; }
+.t-dxl{ font-size:28px; font-weight:300; line-height:1; letter-spacing:-0.06em; }
+.t-dlg{ font-size:22px; font-weight:300; line-height:1; letter-spacing:-0.06em; }
+
+.c-near{ color:var(--c-200); }
+.c-emph{ color:var(--c-400); }
+.c-body{ color:var(--c-600); }
+.c-2nd { color:var(--c-700); }
+.c-3rd { color:var(--c-800); }
+.c-white{ color:var(--c-white); }
+
+/* ═══════════════ stage ═══════════════ */
+.stage{
+  position:relative;
+  width:100vw; height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+}
+
+.device-label{
+  font-size:10px;
+  letter-spacing:0.16em;
+  text-transform:uppercase;
+  color:var(--c-800);
+  font-weight:500;
+}
+.page-label{
+  text-align:center;
+  max-width:80vw;
+  color:var(--c-700);
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  font-size:13px;
+  letter-spacing:-0.02em;
+}
+.page-label .name{ color:var(--c-200); font-weight:500; }
+.page-label .sub{ color:var(--c-700); font-size:12px; }
+
+/* ═══════════════ phone frame ═══════════════ */
+/* Frame is ratio-locked 393:852. Sized via height in vh, capped by aspect ratio of viewport. */
+.frame-wrap{
+  --base-h: min(calc(100vh - 140px), calc((100vw - 80px) * (852/393)));
+  height: var(--base-h);
+  aspect-ratio: 393 / 852;
+}
+.frame{
+  width:100%;
+  height:100%;
+  position:relative;
+  background:var(--c-black);
+  border-radius:7.5%;
+  overflow:hidden;
+  box-shadow:
+    0 0 0 1px #2a2a2a,
+    0 0 0 2px #111,
+    inset 0 0 0 1px rgba(255,255,255,0.06);
+}
+.island{
+  position:absolute;
+  top:1.4%; left:50%;
+  transform:translateX(-50%);
+  width:32%; height:4.2%;
+  background:#000;
+  border-radius:9999px;
+  z-index:200;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05);
+}
+.home-bar{
+  position:absolute;
+  bottom:1%; left:50%;
+  transform:translateX(-50%);
+  width:35%; height:0.6%;
+  background:rgba(255,255,255,0.30);
+  border-radius:9999px;
+  z-index:200;
+}
+.sbar{
+  position:absolute; left:0; right:0; top:0;
+  height:7%;
+  display:flex; align-items:flex-end; justify-content:space-between;
+  padding:0 7.5% 1%;
+  z-index:150;
+  pointer-events:none;
+}
+.sbar-time{ font-size:1.9vh; font-weight:600; color:var(--c-white); letter-spacing:-0.01em; }
+.sbar-icons{ display:flex; align-items:center; gap:0.5vh; color:var(--c-white); font-size:1.6vh; }
+.sbar-icons svg{ width:1.7vh; height:1.7vh; }
+
+/* ═══════════════ inner screen container ═══════════════ */
+/* All sizing inside the frame uses absolute px from a 393×852 reference, */
+/* but rendered at the frame's actual size via a transform-scale wrapper. */
+.surface{
+  position:absolute;
+  inset:0;
+  background:var(--c-black);
+  overflow:hidden;
+}
+.scaler{
+  position:absolute;
+  top:0; left:0;
+  width:393px; height:852px;
+  transform-origin: top left;
+}
+/* scaler is scaled via JS to fit the actual rendered phone size */
+
+.screen{
+  position:absolute; inset:0;
+  display:none;
+  flex-direction:column;
+  background:var(--c-black);
+  /* leave room for status bar at top, home indicator at bottom */
+  padding-top:59px;
+  padding-bottom:30px;
+  overflow:hidden;
+}
+.screen.is-active{ display:flex; }
+
+/* body of every screen scrolls vertically, scrollbar hidden */
+.body-scroll{
+  flex:1 1 auto;
+  overflow-y:auto;
+  overflow-x:hidden;
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+}
+.body-scroll::-webkit-scrollbar{ display:none; }
+
+/* ═══════════════ top bar (88px) ═══════════════ */
+.topbar{
+  flex-shrink:0;
+  height:88px;
+  display:flex; flex-direction:column;
+  justify-content:flex-end;
+}
+.topbar-row{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 var(--s20) var(--s16);
+  height:64px;
+}
+.topbar-back, .topbar-action{
+  background:none; border:none; padding:0;
+  color:var(--c-white);
+  font-family:var(--font);
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.topbar-back svg{ width:22px; height:22px; display:block; }
+.topbar-actions{ display:flex; gap:var(--s12); align-items:center; }
+.topbar-actions .topbar-action{ font-size:14px; font-weight:400; letter-spacing:-0.02em; }
+.topbar-actions .bypass{ color:var(--c-700); }
+.topbar-divider{ height:1px; background:var(--c-1000); margin:0 var(--s20); }
+
+/* ═══════════════ generic page wrapper ═══════════════ */
+.page{
+  padding: var(--s32) var(--s20) var(--s20);
+  display:flex;
+  flex-direction:column;
+  gap:var(--s32);
+}
+.ticker-row{
+  display:flex; align-items:flex-start; justify-content:space-between;
+  gap:var(--s16);
+}
+.ticker-row .ticker{
+  font-size:28px; font-weight:400; line-height:1; letter-spacing:-0.06em;
+  color:var(--c-800);
+}
+.ticker-row .crumb{
+  display:flex; flex-direction:column; align-items:flex-end;
+  gap:2px;
+}
+.ticker-row .crumb-line{
+  display:flex; gap:var(--s8); font-size:13px; letter-spacing:-0.02em;
+}
+.ticker-row .crumb-line .step-prev{ color:var(--c-700); }
+.ticker-row .crumb-line .step-cur{ color:var(--c-white); }
+
+.title{ font-size:18px; line-height:1.2; letter-spacing:-0.02em; color:var(--c-white); font-weight:400; }
+.title-lg{ font-size:22px; line-height:1.18; letter-spacing:-0.06em; color:var(--c-white); font-weight:400; }
+
+/* ═══════════════ form patterns ═══════════════ */
+.field-list{ display:flex; flex-direction:column; gap:var(--s24); }
+
+/* radio row: label + sub + dot */
+.radio-row{
+  display:grid;
+  grid-template-columns: 1fr auto;
+  gap:var(--s12);
+  align-items:start;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.radio-row .lbl{ display:flex; flex-direction:column; gap:var(--s4); }
+.radio-row .lbl .head{ color:var(--c-white); font-size:14px; line-height:1.32; letter-spacing:-0.02em; }
+.radio-row .lbl .sub{ color:var(--c-700); font-size:13px; line-height:1.32; letter-spacing:-0.02em; }
+.radio-dot{
+  flex-shrink:0;
+  width:18px; height:18px;
+  border-radius:50%;
+  border:1px solid var(--c-800);
+  display:grid; place-items:center;
+  background:transparent;
+  margin-top:2px;
+}
+.radio-row.is-on .radio-dot::after{
+  content:''; width:8px; height:8px; border-radius:50%; background:var(--c-white);
+}
+.radio-row.is-on .lbl .head{ color:var(--c-white); }
+
+/* yes/no segmented (no chip — pure text contrast) */
+.yn-row{
+  display:grid;
+  grid-template-columns: 1fr auto;
+  gap:var(--s16);
+  align-items:start;
+  padding:0;
+}
+.yn-row .lbl{ display:flex; flex-direction:column; gap:var(--s4); }
+.yn-row .lbl .head{ color:var(--c-white); font-size:14px; line-height:1.32; letter-spacing:-0.02em; }
+.yn-row .lbl .sub{ color:var(--c-700); font-size:13px; line-height:1.32; letter-spacing:-0.02em; }
+
+.seg{
+  display:flex; gap:var(--s16); align-items:center;
+  margin-top:2px;
+}
+.seg .seg-opt{
+  background:none; border:none; padding:0;
+  font-family:var(--font); font-size:15px; letter-spacing:-0.02em;
+  color:var(--c-700);
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.seg .seg-opt.is-on{ color:var(--c-white); }
+.seg .seg-opt.is-on.seg-bold{ font-weight:500; }
+.seg .seg-arrow{
+  background:none; border:none; padding:0;
+  color:var(--c-700);
+  cursor:pointer;
+  font-size:13px;
+  font-family:var(--font);
+}
+.seg .seg-arrow.is-on{ color:var(--c-white); }
+
+/* bracket-corner text input */
+.bracket{
+  position:relative;
+  padding:var(--s16);
+  min-height:84px;
+}
+.bracket .c{
+  position:absolute; width:12px; height:12px;
+}
+.bracket .tl{ top:0; left:0; border-top:1px solid var(--c-800); border-left:1px solid var(--c-800); }
+.bracket .tr{ top:0; right:0; border-top:1px solid var(--c-800); border-right:1px solid var(--c-800); }
+.bracket .bl{ bottom:0; left:0; border-bottom:1px solid var(--c-800); border-left:1px solid var(--c-800); }
+.bracket .br{ bottom:0; right:0; border-bottom:1px solid var(--c-800); border-right:1px solid var(--c-800); }
+.bracket textarea, .bracket input{
+  width:100%;
+  background:transparent; border:none; outline:none;
+  color:var(--c-200);
+  font-family:var(--font); font-size:13px; line-height:1.32; letter-spacing:-0.02em;
+  resize:none;
+}
+.bracket textarea::placeholder, .bracket input::placeholder{ color:var(--c-800); }
+
+/* aphorism (tail body text in lower-right) */
+.aphorism{
+  text-align:right;
+  color:var(--c-700);
+  font-size:14px; line-height:1.5; letter-spacing:-0.02em;
+  max-width:240px;
+  margin-left:auto;
+  white-space:pre-line;
+}
+.aphorism-block{ margin-top:auto; }
+
+/* ═══════════════ bottom CTAs ═══════════════ */
+.bottom-zone{
+  flex-shrink:0;
+  display:flex;
+  flex-direction:column;
+}
+/* navigational text-with-arrow rows */
+.nav-row{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:var(--s16) var(--s20);
+  gap:var(--s16);
+}
+.nav-text{
+  background:none; border:none; padding:0;
+  color:var(--c-400); font-family:var(--font); font-size:15px; letter-spacing:-0.02em;
+  cursor:pointer; -webkit-tap-highlight-color:transparent;
+  display:flex; align-items:center; gap:var(--s8);
+}
+.nav-text.muted{ color:var(--c-700); }
+.nav-text.right{ margin-left:auto; }
+.nav-text:hover{ color:var(--c-white); }
+.arrow-only{
+  background:none; border:none; padding:var(--s8) var(--s4);
+  color:var(--c-white); font-size:18px; cursor:pointer;
+  margin-left:auto;
+  -webkit-tap-highlight-color:transparent;
+  font-family:var(--font);
+  transition: color 140ms var(--ease);
+}
+.arrow-only.is-locked{
+  color:var(--c-800);
+  pointer-events:none;
+  cursor:default;
+}
+
+/* large primary button (LPB) — full bleed, 99px tall, #1C1C1C */
+.lpb{
+  display:flex;
+  width:100%;
+  height:99px;
+  align-items:center;
+  justify-content:center;
+  background:var(--c-1000);
+  color:var(--c-white);
+  border:none;
+  font-family:var(--font);
+  font-size:15px; letter-spacing:-0.02em;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.lpb:hover{ background:#222; }
+
+/* ═══════════════ floating hamburger + drawer ═══════════════ */
+.hamburger{
+  position:fixed;
+  top:18px; left:18px;
+  width:40px; height:40px;
+  background:rgba(28,28,28,0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border:1px solid rgba(255,255,255,0.06);
+  border-radius:0;
+  color:var(--c-200);
+  display:grid; place-items:center;
+  z-index:1000; cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.hamburger:hover{ background:rgba(40,40,40,0.95); }
+.hamburger svg{ width:18px; height:18px; }
+
+.drawer-backdrop{
+  position:fixed; inset:0;
+  background:rgba(0,0,0,0.65);
+  opacity:0; pointer-events:none;
+  transition:opacity 200ms var(--ease);
+  z-index:1100;
+}
+.drawer-backdrop.is-open{ opacity:1; pointer-events:auto; }
+
+.drawer{
+  position:fixed; top:0; left:0; bottom:0;
+  width:340px; max-width:88vw;
+  background:var(--c-1000);
+  border-right:1px solid rgba(255,255,255,0.05);
+  z-index:1200;
+  transform:translateX(-100%);
+  transition:transform 220ms var(--ease);
+  display:flex; flex-direction:column;
+}
+.drawer.is-open{ transform:translateX(0); }
+.drawer-head{
+  flex-shrink:0;
+  padding:18px 20px;
+  display:flex; justify-content:space-between; align-items:center;
+  border-bottom:1px solid rgba(255,255,255,0.05);
+}
+.drawer-head .brand{
+  color:var(--c-white); font-size:14px; font-weight:500; letter-spacing:0.02em;
+}
+.drawer-head .brand .sub{ color:var(--c-700); font-weight:400; margin-left:8px; }
+.drawer-close{
+  background:none; border:none; color:var(--c-700);
+  font-size:18px; cursor:pointer; padding:4px 8px;
+  font-family:var(--font);
+  -webkit-tap-highlight-color:transparent;
+}
+.drawer-close:hover{ color:var(--c-white); }
+.drawer-body{
+  flex:1 1 auto;
+  overflow-y:auto;
+  padding:8px 0 24px;
+  scrollbar-width:none;
+}
+.drawer-body::-webkit-scrollbar{ display:none; }
+.drawer-group{
+  padding:16px 20px 4px;
+  font-size:10px; letter-spacing:0.16em; text-transform:uppercase;
+  color:var(--c-800); font-weight:500;
+}
+.drawer-item{
+  display:flex; align-items:center; gap:12px;
+  width:100%;
+  background:none; border:none;
+  font-family:var(--font);
+  font-size:14px; letter-spacing:-0.02em;
+  text-align:left;
+  padding:10px 20px;
+  color:var(--c-700); cursor:pointer;
+  border-left:2px solid transparent;
+  -webkit-tap-highlight-color:transparent;
+}
+.drawer-item:hover{ color:var(--c-200); }
+.drawer-item.is-active{ color:var(--c-white); border-left-color:var(--c-white); }
+.drawer-item .num{ color:var(--c-800); font-variant-numeric:tabular-nums; min-width:24px; }
+.drawer-item.is-active .num{ color:var(--c-700); }
+
+/* ═══════════════ screen-specific ═══════════════ */
+
+/* INTRO */
+.intro-page{
+  display:flex; flex-direction:column;
+  height:100%;
+  padding:var(--s24) var(--s20) var(--s20);
+  gap:var(--s20);
+}
+.intro-quote{
+  display:flex; gap:18px; align-items:flex-start;
+}
+.intro-quote .ticker-mute{ color:var(--c-800); font-size:28px; font-weight:400; letter-spacing:-0.06em; line-height:1; }
+.intro-quote .slash{ color:var(--c-800); font-size:28px; font-weight:400; letter-spacing:-0.06em; line-height:1; }
+.intro-quote .meta{
+  font-size:14px; line-height:1.2; letter-spacing:-0.02em; color:var(--c-800);
+  display:flex; flex-direction:column; gap:2px;
+  margin-top:2px;
+}
+.intro-quote .meta .px{ color:var(--c-white); font-size:24px; font-weight:400; letter-spacing:-0.04em; line-height:1; }
+.intro-art{
+  width:120px; height:140px;
+  background:
+    linear-gradient(120deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.16) 50%, rgba(255,255,255,0.04) 100%),
+    radial-gradient(60% 50% at 30% 60%, rgba(255,255,255,0.1), transparent 70%);
+  filter: blur(0.5px);
+  margin-top:var(--s32);
+}
+.intro-meta{
+  margin-top:auto;
+  text-align:right;
+  display:flex; flex-direction:column; gap:var(--s16);
+  align-items:flex-end;
+  padding-bottom:var(--s8);
+}
+.intro-meta .lines{
+  color:var(--c-700);
+  font-size:14px; line-height:1.5; letter-spacing:-0.02em;
+}
+.intro-meta .alpha{ color:var(--c-white); font-size:14px; line-height:1.32; letter-spacing:-0.02em; }
+
+/* MEMO summary card */
+.memo-head{
+  display:flex; align-items:flex-end; justify-content:space-between;
+}
+.memo-head .ed{ color:var(--c-700); font-size:14px; }
+.memo-head .ts{ color:var(--c-800); font-size:11px; line-height:1.3; }
+.memo-row{
+  display:grid;
+  grid-template-columns: 92px 1fr;
+  gap:var(--s16);
+  padding:var(--s16) 0;
+  align-items:start;
+  border-top:1px solid var(--c-1000);
+}
+.memo-row .k{ color:var(--c-700); font-size:14px; }
+.memo-row .v{ color:var(--c-200); font-size:14px; line-height:1.5; }
+.memo-row.thin{ padding:var(--s12) 0; }
+.memo-row ul{ margin:0; padding-left:var(--s16); display:flex; flex-direction:column; gap:var(--s4); }
+.memo-row li{ color:var(--c-200); font-size:14px; line-height:1.4; }
+
+/* slider */
+.slider{
+  position:relative;
+  height:24px;
+  margin-top:var(--s12);
+}
+.slider .track{
+  position:absolute; top:50%; left:0; right:0; height:1px;
+  background:var(--c-800);
+  transform:translateY(-50%);
+}
+.slider .knob{
+  position:absolute; top:50%; transform:translate(-50%,-50%);
+  width:10px; height:10px; border-radius:50%; background:var(--c-white);
+}
+
+/* big counter (8/10) */
+.conv-num{
+  display:flex; align-items:baseline; gap:0;
+}
+.conv-num .v{ color:var(--c-white); font-size:40px; font-weight:300; letter-spacing:-0.06em; line-height:1; }
+.conv-num .v.c-3rd{ color:var(--c-800); }
+.conv-num .max{ color:var(--c-800); font-size:40px; font-weight:300; letter-spacing:-0.06em; line-height:1; }
+
+/* cooldown */
+.cooldown{
+  width:100%; height:100%;
+  display:flex; align-items:center; justify-content:center;
+  flex-direction:column; gap:var(--s16);
+  color:var(--c-700);
+}
+.cooldown .label{ font-size:14px; color:var(--c-700); letter-spacing:-0.02em; }
+.cooldown .val{ font-size:14px; color:var(--c-white); font-weight:500; }
+.cooldown .ring{
+  width:24px; height:24px; border:1px solid var(--c-800);
+  border-top-color:transparent;
+  border-radius:50%;
+  margin-top:var(--s24);
+  animation: spin 4s linear infinite;
+}
+@keyframes spin { to { transform:rotate(360deg); } }
+
+/* arrow icons */
+.ico-back{ display:inline-block; width:22px; height:22px; }
+.ico-arrow-r{ display:inline-block; }
+
+/* Helper layout: 2-column layout used on a few screens with main label + Yes/No */
+.q-row{
+  display:grid;
+  grid-template-columns: 1fr auto;
+  gap:var(--s12);
+  align-items:start;
+  padding-top:var(--s12);
+  padding-bottom:var(--s12);
+}
+.q-row .lbl{ color:var(--c-white); font-size:14px; }
+.q-row .sub{ color:var(--c-700); font-size:13px; margin-top:var(--s4); }
+
+/* Simple text+sub row (vertical stack) */
+.stack-row{
+  display:flex; flex-direction:column; gap:var(--s4);
+  padding:var(--s8) 0;
+}
+.stack-row .head{ color:var(--c-white); font-size:14px; }
+.stack-row .sub{ color:var(--c-700); font-size:13px; }
+
+/* small cap chip used for "Compounder" pill in survival/etc */
+.cap{
+  font-size:13px; letter-spacing:-0.02em;
+}
+
+/* survival rows */
+.surv-row{
+  display:grid;
+  grid-template-columns: 1fr auto;
+  gap:var(--s16);
+  align-items:start;
+  padding:var(--s12) 0;
+}
+.surv-row .lbl{ color:var(--c-white); font-size:14px; line-height:1.32; }
+
+/* divider hairline used between memo rows */
+.hair{ height:1px; background:var(--c-1000); margin:var(--s8) 0; }
+
+/* Responsive: when very narrow, drop labels under the frame */
+@media (max-width: 560px){
+  .device-label{ display:none; }
+  .frame-wrap{
+    --base-h: min(calc(100vh - 100px), calc((100vw - 24px) * (852/393)));
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ───────── Floating hamburger ───────── -->
+<button class="hamburger" id="hamburger" aria-label="Open menu">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+    <line x1="4" y1="7"  x2="20" y2="7"/>
+    <line x1="4" y1="12" x2="20" y2="12"/>
+    <line x1="4" y1="17" x2="20" y2="17"/>
+  </svg>
+</button>
+
+<!-- ───────── Drawer ───────── -->
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="drawer" id="drawer" aria-label="Sitemap">
+  <header class="drawer-head">
+    <div class="brand">Buy Gate / Investor Memo<span class="sub">ATZ.TO</span></div>
+    <button class="drawer-close" id="drawerClose" aria-label="Close">×</button>
+  </header>
+  <div class="drawer-body" id="drawerBody"><!-- populated by JS --></div>
+</aside>
+
+<!-- ───────── Stage ───────── -->
+<main class="stage">
+  <div class="device-label">iPhone 16 · 393 × 852</div>
+  <div class="frame-wrap" id="frameWrap">
+    <div class="frame">
+      <div class="island"></div>
+      <div class="sbar">
+        <div class="sbar-time">9:41</div>
+        <div class="sbar-icons">
+          <svg viewBox="0 0 24 24" fill="currentColor"><rect x="2"  y="14" width="3" height="6" rx="0.5"/><rect x="7"  y="11" width="3" height="9" rx="0.5"/><rect x="12" y="8"  width="3" height="12" rx="0.5"/><rect x="17" y="5"  width="3" height="15" rx="0.5"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 9c5-5 15-5 20 0M5 12.5c3.5-3 10.5-3 14 0M8 16c2-1.5 6-1.5 8 0"/><circle cx="12" cy="19" r="1.2" fill="currentColor"/></svg>
+          <svg viewBox="0 0 26 14" fill="none"><rect x="0.5" y="0.5" width="22" height="13" rx="3" stroke="currentColor"/><rect x="2"   y="2"   width="17" height="10" rx="1.5" fill="currentColor"/><rect x="23"  y="4.5" width="2"  height="5"  rx="0.5" fill="currentColor"/></svg>
+        </div>
+      </div>
+
+      <!-- ═════ all screens live here ═════ -->
+      <div class="surface" id="surface">
+        <!-- Screens are injected by JS for compactness, but we keep the structure declarative below. -->
+      </div>
+
+      <div class="home-bar"></div>
+    </div>
+  </div>
+  <div class="page-label">
+    <span class="name" id="pageName">—</span>
+    <span class="sub" id="pageSub">—</span>
+  </div>
+</main>
+
+<!-- ───────── Templates: each <template> is one screen ───────── -->
+<!-- Reusable bits used inside templates -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 6L9 12l6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============================================================
+     Screens are rendered as <section data-id="..."> elements.
+     The JS array below is the source of truth for the sitemap and
+     navigation order; the DOM for each screen is written inline so
+     the markup is auditable.
+============================================================ -->
+
+<!-- The screens are placed inside #surface via inline templating below -->
+<script>
+const SCREENS = [
+  { id:'intro',          group:'Entry',                  name:'Discipline Is the Alpha', sub:'Buy gate — entry'                                              },
+  { id:'classify',       group:'Classification & Role',  name:'Classify the investment', sub:'Compounder · Emerging · Mispricing · Speculative'              },
+  { id:'role',           group:'Classification & Role',  name:'Portfolio role',          sub:'Core · Conviction · Starter · Speculative'                     },
+  { id:'thesis',         group:'Classification & Role',  name:'Thesis',                  sub:'One sentence — why you own it'                                  },
+  { id:'nobrainer',      group:'Survival Filters',       name:'No-Brainer Filter',       sub:'Three pre-conditions for selectivity'                           },
+  { id:'dealbreaker',    group:'Survival Filters',       name:'Dealbreaker Check',       sub:'What makes this uninvestable?'                                  },
+  { id:'circle1',        group:'Business 8 — Circle',    name:'How does it make money?', sub:'One sentence, plain English'                                    },
+  { id:'circle2',        group:'Business 8 — Circle',    name:'Inside your circle?',     sub:'Could you explain it to someone else?'                          },
+  { id:'horizon',        group:'Time Horizon',           name:'Conviction Horizons',     sub:'2–3y · 5y · 10+y'                                               },
+  { id:'evidence',       group:'Time Horizon',           name:'KPI Evidence',            sub:'What would prove you right or wrong?'                           },
+  { id:'break',          group:'Time Horizon',           name:'What would break it?',    sub:'Define the disconfirming change'                                },
+  { id:'moat',           group:'Compounder Path · 4A',   name:'Moat',                    sub:'Durable advantage · direction · main threat'                    },
+  { id:'management',     group:'Compounder Path · 4A',   name:'Management',              sub:'Capital allocation · alignment'                                 },
+  { id:'financials',     group:'Compounder Path · 4A',   name:'Financial Strength',      sub:'Revenue trend · balance sheet · earnings durability'            },
+  { id:'value',          group:'Compounder Path · 4A',   name:'Intrinsic Value',         sub:'Conservative range, not a number'                               },
+  { id:'mos',            group:'Compounder Path · 4A',   name:'Margin of Safety',        sub:'Wide · Moderate · Thin'                                         },
+  { id:'verdict-wide',   group:'Compounder Path · 4A',   name:'Verdict — Forgiving',     sub:'Wide MOS branch'                                                },
+  { id:'verdict-mod',    group:'Compounder Path · 4A',   name:'Verdict — Discipline',    sub:'Moderate MOS branch'                                            },
+  { id:'verdict-thin',   group:'Compounder Path · 4A',   name:'Verdict — Accuracy',      sub:'Thin MOS branch'                                                },
+  { id:'verdict-unclear',group:'Compounder Path · 4A',   name:'Verdict — Unclear',       sub:'Hard-to-assess branch'                                          },
+  { id:'killline',       group:'Inversion & Biases',     name:'Kill Line + Bear Case',   sub:'The signal that breaks your thesis'                             },
+  { id:'risk',           group:'Inversion & Biases',     name:'Primary Thesis Risk',     sub:'Risk · Trigger · Confidence'                                    },
+  { id:'avoid',          group:'Inversion & Biases',     name:'Why might smart investor avoid?', sub:'One sentence · severity'                                },
+  { id:'bias1',          group:'Inversion & Biases',     name:'Bear Review 1',           sub:'Confirmation · Overconfidence · FOMO'                           },
+  { id:'bias2',          group:'Inversion & Biases',     name:'Bear Review 2',           sub:'Loss aversion · Anchoring · Consistency'                        },
+  { id:'portfolio',      group:'Portfolio & Conviction', name:'Portfolio Role (Sizing)', sub:'Why this size · drawdown tolerance'                             },
+  { id:'conviction',     group:'Portfolio & Conviction', name:'Conviction',              sub:'1–10 · top 3 idea · would size'                                 },
+  { id:'memo-summary',   group:'Memo',                   name:'Investment Memo',         sub:'Summary preview before commit'                                  },
+  { id:'memo-full',      group:'Memo',                   name:'Investment Memo (full)',  sub:'Full read · commit capital'                                     },
+  { id:'cooldown',       group:'Cooldown',               name:'Days Since Last Trade',   sub:'Post-commit cooldown'                                           }
+];
+</script>
+
+<script>
+/* ─────────────────────────────────────────────────────────────
+   Screen markup. Each screen is a function returning its inner DOM
+   string. Kept in JS so we don't repeat the topbar boilerplate in
+   30 places, but the markup itself remains explicit per screen so
+   it is easy to read and modify.
+───────────────────────────────────────────────────────────── */
+
+const ICON_BACK  = `<svg class="ico-back" viewBox="0 0 24 24"><use href="#i-back"/></svg>`;
+const ICON_ARROW = `<svg class="ico-arrow-r" width="22" height="22" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>`;
+
+/* Render the standard top bar with optional Bypass action.
+   Intro uses a simpler "Exit" right-aligned without Bypass. */
+function topbar({ showBypass=true, exitOnly=false } = {}){
+  const right = exitOnly
+    ? `<div class="topbar-actions"><button class="topbar-action c-white">Exit</button></div>`
+    : `<div class="topbar-actions">
+         <button class="topbar-action c-white">Exit</button>
+         ${showBypass ? `<button class="topbar-action bypass">Bypass Process</button>` : ``}
+       </div>`;
+  return `
+    <header class="topbar">
+      <div class="topbar-row">
+        <button class="topbar-back" data-nav="back" aria-label="Back">${ICON_BACK}</button>
+        ${right}
+      </div>
+      <div class="topbar-divider"></div>
+    </header>`;
+}
+
+function tickerCrumb({ chip='Compounder', step }){
+  const stepEl = step ? `<span class="step-cur">${step}</span>` : '';
+  return `
+    <div class="ticker-row">
+      <div class="ticker">ATZ.TO</div>
+      <div class="crumb">
+        <div class="crumb-line">
+          <span class="step-prev">${chip}</span>
+          ${stepEl}
+        </div>
+      </div>
+    </div>`;
+}
+
+function aphorism(text){
+  return `<div class="aphorism-block"><div class="aphorism">${text}</div></div>`;
+}
+
+function arrowBottom(){
+  return `<div class="bottom-zone">
+    <div class="nav-row">
+      <span></span>
+      <button class="arrow-only" data-nav="next" aria-label="Continue">${ICON_ARROW}</button>
+    </div>
+  </div>`;
+}
+
+function decisionBottom({ leftLabel='→ I’ve Reconsidered', rightLabel='Proceed' }){
+  return `<div class="bottom-zone">
+    <div class="nav-row">
+      <button class="nav-text muted" data-nav="back">${leftLabel}</button>
+      <button class="nav-text right" data-nav="next">${rightLabel}</button>
+    </div>
+  </div>`;
+}
+
+function lpb(label, action='next'){
+  return `<button class="lpb" data-nav="${action}">${label}</button>`;
+}
+
+/* ───────────── Per-screen body builders ───────────── */
+
+const TPL = {
+
+  /* 1. Intro */
+  intro(){
+    return `
+      ${topbar({ exitOnly:true })}
+      <div class="body-scroll">
+        <div class="intro-page">
+          <div class="intro-quote">
+            <span class="ticker-mute">ATZ.TO</span>
+            <span class="slash">//</span>
+            <div class="meta">
+              <span class="px">110.83</span>
+              <span>CAD</span>
+              <span>09:35:48 AM</span>
+              <span>EST</span>
+            </div>
+          </div>
+          <div class="intro-art"></div>
+          <div class="intro-meta">
+            <div class="lines">
+              Invest with intent.<br>
+              Every choice tracked.<br>
+              Every bias exposed.<br>
+              Every result measured.
+            </div>
+            <div class="alpha">Discipline Is the Alpha</div>
+          </div>
+        </div>
+      </div>
+      <div class="bottom-zone">
+        <div class="nav-row">
+          <button class="nav-text" data-nav="next-skip">→ Proceed Without Memo</button>
+        </div>
+        ${lpb('Enter Decision Process')}
+      </div>`;
+  },
+
+  /* 2. Classify */
+  classify(){
+    return `
+      ${topbar()}
+      <div class="body-scroll">
+        <div class="page">
+          ${tickerCrumb({ chip:'', step:'Compounder' })}
+          <h1 class="title">Classify the investment.</h1>
+          <div class="field-list">
+            <button class="radio-row" data-radio="compounder">
+              <div class="lbl">
+                <div class="head">Compounder</div>
+                <div class="sub">Durable business. Long runway. You expect to hold for years.</div>
+              </div>
+              <div class="radio-dot"></div>
+            </button>
+            <button class="radio-row" data-radio="emerging">
+              <div class="lbl">
+                <div class="head">Emerging Compounder</div>
+                <div class="sub">Not proven. You are underwriting execution risk.</div>
+              </div>
+              <div class="radio-dot"></div>
+            </button>
+            <button class="radio-row" data-radio="situational">
+              <div class="lbl">
+                <div class="head">Situational Mispricing</div>
+                <div class="sub">You are betting on a specific outcome. If it fails, the thesis breaks.</div>
+              </div>
+              <div class="radio-dot"></div>
+            </button>
+            <button class="radio-row" data-radio="speculative">
+              <div class="lbl">
+                <div class="head">Speculative</div>
+                <div class="sub">You don’t have an edge.</div>
+              </div>
+              <div class="radio-dot"></div>
+            </button>
+          </div>
+          ${aphorism('Classifying an investment\nclarifies its role and shapes\nhow you will hold it.')}
+        </div>
+      </div>
+      ${arrowBottom()}`;
+  },
+
+  /* 3. Role */
+  role(){
+    return `
+      ${topbar()}
+      <div class="body-scroll">
+        <div class="page">
+          ${tickerCrumb({ step:'Role' })}
+          <h1 class="title">What role will this play in your portfolio?</h1>
+          <div class="field-list">
+            <button class="radio-row" data-radio="core">
+              <div class="lbl">
+                <div class="head">Core [10%+]</div>
+                <div class="sub">You are highly confident. Mistakes here are costly.</div>
+              </div>
+              <div class="radio-dot"></div>
+            </button>
+            <button class="radio-row" data-radio="conviction">
+              <div class="lbl">
+                <div class="head">Conviction [5–10%]</div>
+                <div class="sub">You believe you have an edge.</div>
+              </div>
+              <div class="radio-dot"></div>
+            </button>
+            <button class="radio-row" data-radio="starter">
+              <div class="lbl">
+                <div class="head">Starter [1–3%]</div>
+                <div class="sub">You are still learning.</div>
+              </div>
+              <div class="radio-dot"></div>
+            </button>
+            <button class="radio-row" data-radio="speculative">
+              <div class="lbl">
+                <div class="head">Speculative [≤2%]</div>
+                <div class="sub">You accept this may go to zero.</div>
+              </div>
+              <div class="radio-dot"></div>
+            </button>
+          </div>
+          ${aphorism('Compounders create durable value;\nSpecial Situations depend on\nmispricing and a catalyst.\nConfuse them, and you mis-hold.')}
+        </div>
+      </div>
+      ${arrowBottom()}`;
+  },
+
+  /* 4. Thesis */
+  thesis(){
+    return `
+      ${topbar()}
+      <div class="body-scroll">
+        <div class="page">
+          ${tickerCrumb({ step:'Thesis' })}
+          <h1 class="title">Thesis</h1>
+          <div>
+            <div class="bracket">
+              <span class="c tl"></span><span class="c tr"></span>
+              <span class="c bl"></span><span class="c br"></span>
+              <textarea rows="3" placeholder="One sentence. Plain English."></textarea>
+            </div>
+          </div>
+          ${aphorism('You’re not buying shares.\nYou’re buying a business.\nIf you can’t explain why\nin a sentence, you don’t\nunderstand it.')}
+        </div>
+      </div>
+      ${arrowBottom()}`;
+  },
+
+  /* 5. No-brainer */
+  nobrainer(){
+    return `
+      ${topbar()}
+      <div class="body-scroll">
+        <div class="page">
+          ${tickerCrumb({ step:'Survival Filters' })}
+          <h1 class="title">No-Brainer Filter</h1>
+          <div class="field-list">
+            ${ynRow('Top 3 idea this year?')}
+            ${ynRow('Explainable in &lt;2 min?')}
+            ${ynRow('If the price dropped 50% could you clearly explain whether the thesis broke?')}
+          </div>
+          ${aphorism('You don’t get paid for activity.\nYou get paid for selectivity.')}
+        </div>
+      </div>
+      ${arrowBottom()}`;
+  },
+
+  /* 6. Dealbreaker */
+  dealbreaker(){
+    return `
+      ${topbar()}
+      <div class="body-scroll">
+        <div class="page">
+          ${tickerCrumb({ step:'Survival Filters' })}
+          <h1 class="title">Dealbreaker Check</h1>
+          <div class="field-list">
+            ${pfRow('Too complex?', 'If you can’t explain the business clearly and simply you don’t understand it.')}
+            ${pfRow('Requires leverage?', 'Survival should not depend on capital markets.')}
+            ${pfRow('Pure macro timing bet?', 'If your thesis depends on predicting rates, inflation, or politics — pause.')}
+            ${pfRow('No survival runway?', 'Great companies can survive bad decades.')}
+          </div>
+          ${aphorism('Avoiding stupidity is the first edge.')}
+        </div>
+      </div>
+      ${arrowBottom()}`;
+  },
+
+  /* 7. Circle 1 — how does it make money */
+  circle1(){
+    return `
+      ${topbar()}
+      <div class="body-scroll">
+        <div class="page">
+          ${tickerCrumb({ step:'Circle of Competence' })}
+          <h1 class="title">In one sentence, how does this business make money?</h1>
+          <div class="bracket">
+            <span class="c tl"></span><span class="c tr"></span>
+            <span class="c bl"></span><span class="c br"></span>
+            <textarea rows="3" placeholder="Sells premium women’s apparel through owned retail and e-commerce, with a vertically-integrated brand model."></textarea>
+          </div>
+          ${aphorism('If you can’t understand the business,\nyou can’t value it. If you can’t value it,\nyou can’t invest in it.')}
+        </div>
+      </div>
+      ${arrowBottom()}`;
+  },
+
+  /* 8. Circle 2 — yes/no + explanation */
+  circle2(){
+    return `
+      ${topbar()}
+      <div class="body-scroll">
+        <div class="page">
+          ${tickerCrumb({ step:'Circle of Competence' })}
+          <h1 class="title">Is this inside your circle of competence?</h1>
+          <div class="seg" style="margin-top:var(--s8)">
+            <button class="seg-opt">Yes</button>
+            <button class="seg-opt">No</button>
+          </div>
+          <div style="margin-top:var(--s24); display:flex; flex-direction:column; gap:var(--s12)">
+            <div class="t-bmd c-white">Could you explain the business model, key drivers, and risks to someone else?</div>
+            <div class="bracket">
+              <span class="c tl"></span><span class="c tr"></span>
+              <span class="c bl"></span><span class="c br"></span>
+              <textarea rows="4" placeholder="Brand. Premium pricing. Repeat customer. U.S. growth. Risk: discretionary spend, brand fatigue."></textarea>
+            </div>
+          </div>
+          ${aphorism('The size of your circle of competence\nis less important than knowing\nwhere its boundaries lie.')}
+        </div>
+      </div>
+      ${arrowBottom()}`;
+  },
+
+  /* 9. Horizon */
+  horizon(){
+    return `
+      ${topbar()}
+      <div class="body-scroll">
+        <div class="page">
+          ${tickerCrumb({ step:'Time Horizon' })}
+          <h1 class="title">Conviction Horizons</h1>
+          <div class="field-list">
+            ${ynRow('2–3 years', 'Drivers clear, KPIs trackable')}
+            ${ynRow('5 years', 'Path visible, more uncertain')}
+            ${ynRow('10+ years', 'Rare; only after evidence compounds')}
+          </div>
+          ${aphorism('Conviction is earned. Deliver for 2–3 years\n→ earn the right to extend.')}
+        </div>
+      </div>
+      ${arrowBottom()}`;
+  },
+
+  /* 10. Evidence */
+  evidence(){
+    return `
+      ${topbar()}
+      <div class="body-scroll">
+        <div class="page">
+          ${tickerCrumb({ step:'Time Horizon' })}
+          <h1 class="title">What evidence would prove you right — or wrong — over 2–3 years?</h1>
+          <div style="display:flex; flex-direction:column; gap:var(--s24)">
+            ${kpiRow('KPI – 1', 'Must be measurable. Must be tied to a business segment.')}
+            ${kpiRow('KPI – 2', 'Should reflect economics, not narrative.')}
+            ${kpiRow('KPI – 3', 'If this fails, the thesis weakens materially.')}
+          </div>
+          ${aphorism('A thesis isn’t a prediction;\nit’s a testable hypothesis.\nClarity comes from knowing what evidence\nwould validate your reasoning, and choosing\nthe few metrics that truly matter — the\nsignal, not the noise.')}
+        </div>
+      </div>
+      ${arrowBottom()}`;
+  },
+
+  /* 11. Specific change */
+  break(){
+    return `
+      ${topbar()}
+      <div class="body-scroll">
+        <div class="page">
+          ${tickerCrumb({ step:'Time Horizon' })}
+          <h1 class="title">What specific change would tell you this thesis is broken within 2–3 years?</h1>
+          <div class="bracket">
+            <span class="c tl"></span><span class="c tr"></span>
+            <span class="c bl"></span><span class="c br"></span>
+            <textarea rows="4" placeholder="e.g. Same-store sales decline 2 quarters in a row in U.S. region."></textarea>
+          </div>
+          ${aphorism('Inversion is clarity.\nKnowing what breaks it\nprotects what builds it.')}
+        </div>
+      </div>
+      ${arrowBottom()}`;
+  },
+
+  /* 12. Moat */
+  moat(){
+    return `
+      ${topbar()}
+      <div class="body-scroll">
+        <div class="page">
+          ${tickerCrumb({ step:'Moat' })}
+          <h1 class="title">Moat</h1>
+          <div class="field-list">
+            <div class="q-row">
+              <div class="lbl">Durable advantage?</div>
+              <div class="seg"><button class="seg-opt">Yes</button><button class="seg-opt">No</button></div>
+            </div>
+            <div class="q-row">
+              <div class="lbl">Direction</div>
+              <div class="seg">
+                <button class="seg-arrow">↑</button>
+                <button class="seg-arrow">→</button>
+                <button class="seg-arrow">↓</button>
+              </div>
+            </div>
+            <div>
+              <div class="t-bmd c-white" style="margin-bottom:var(--s12)">Main threat</div>
+              <div class="bracket">
+                <span class="c tl"></span><span class="c tr"></span>
+                <span class="c bl"></span><span class="c br"></span>
+                <textarea rows="3" placeholder="e.g. Competition from D2C entrants compressing premium pricing."></textarea>
+              </div>
+            </div>
+          </div>
+          ${aphorism('Durability is not luck.\nIt’s the ability to survive change.')}
+        </div>
+      </div>
+      ${arrowBottom()}`;
+  },
+
+  /* 13. Management */
+  management(){
+    return `
+      ${topbar()}
+      <div class="body-scroll">
+        <div class="page">
+          ${tickerCrumb({ step:'Management' })}
+          <h1 class="title">Management</h1>
+          <div class="field-list">
+            <button class="radio-row"><div class="lbl"><div class="head">Proven</div><div class="sub">Consistent rational capital allocation across cycles.</div></div><div class="radio-dot"></div></button>
+            <button class="radio-row"><div class="lbl"><div class="head">Average</div><div class="sub">Mixed record, unclear incentives.</div></div><div class="radio-dot"></div></button>
+            <button class="radio-row"><div class="lbl"><div class="head">Weak</div><div class="sub">Empire-building, misaligned pay.</div></div><div class="radio-dot"></div></button>
+          </div>
+          <div class="q-row">
+            <div class="lbl">Incentives aligned with long-term shareholders?</div>
+            <div class="seg"><button class="seg-opt">Yes</button><button class="seg-opt">No</button></div>
+          </div>
+          ${aphorism('Great managers are great\ncapital allocators and highly\naligned with shareholders.')}
+        </div>
+      </div>
+      ${arrowBottom()}`;
+  },
+
+  /* 14. Financial Strength */
+  financials(){
+    return `
+      ${topbar()}
+      <div class="body-scroll">
+        <div class="page">
+          ${tickerCrumb({ step:'Financial Strength' })}
+          <h1 class="title">Financial Strength</h1>
+          <div class="field-list">
+            <div class="q-row">
+              <div class="lbl">Revenue trend (3–5y)</div>
+              <div class="seg">
+                <button class="seg-opt seg-bold">Growing</button>
+                <button class="seg-opt">Flat</button>
+                <button class="seg-opt">Shrinking</button>
+              </div>
+            </div>
+            <div class="q-row">
+              <div class="lbl">
+                Balance sheet strain
+                <div class="sub">Dependent on refinancing or favorable markets</div>
+              </div>
+              <div class="seg"><button class="seg-opt">Yes</button><button class="seg-opt">No</button></div>
+            </div>
+            <div class="q-row">
+              <div class="lbl">Earnings durability (through cycles)</div>
+              <div class="seg"><button class="seg-opt">Yes</button><button class="seg-opt">No</button></div>
+            </div>
+          </div>
+          ${aphorism('Great ideas die on weak balance sheets.\nSustainable investing starts with the\nability to endure.')}
+        </div>
+      </div>
+      ${arrowBottom()}`;
+  },
+
+  /* 15. Intrinsic Value */
+  value(){
+    return `
+      ${topbar()}
+      <div class="body-scroll">
+        <div class="page">
+          ${tickerCrumb({ step:'Intrinsic Value' })}
+          <h1 class="title">At today’s price, your conviction is:</h1>
+          <div class="t-bsm c-2nd" style="margin-top:calc(var(--s24) * -1)">Assumes conservative assumptions, not best-case outcomes.</div>
+          <div class="field-list">
+            <button class="radio-row"><div class="lbl"><div class="head">Meaningfully below intrinsic value</div></div><div class="radio-dot"></div></button>
+            <button class="radio-row"><div class="lbl"><div class="head">Roughly around intrinsic value</div></div><div class="radio-dot"></div></button>
+            <button class="radio-row"><div class="lbl"><div class="head">Above intrinsic value</div></div><div class="radio-dot"></div></button>
+            <button class="radio-row"><div class="lbl"><div class="head">Unclear</div></div><div class="radio-dot"></div></button>
+          </div>
+          ${aphorism('Intrinsic value is a range, not a number.')}
+        </div>
+      </div>
+      ${arrowBottom()}`;
+  },
+
+  /* 16. MOS */
+  mos(){
+    return `
+      ${topbar()}
+      <div class="body-scroll">
+        <div class="page">
+          ${tickerCrumb({ step:'Margin of Safety' })}
+          <h1 class="title">Your margin of safety is:</h1>
+          <div class="field-list">
+            <button class="radio-row"><div class="lbl"><div class="head">Wide (rare)</div><div class="sub">Forgiving</div></div><div class="radio-dot"></div></button>
+            <button class="radio-row"><div class="lbl"><div class="head">Moderate</div><div class="sub">Discipline required</div></div><div class="radio-dot"></div></button>
+            <button class="radio-row"><div class="lbl"><div class="head">Thin / none</div><div class="sub">Accuracy required</div></div><div class="radio-dot"></div></button>
+          </div>
+          ${aphorism('Margin of safety exists\nto protect against error.')}
+        </div>
+      </div>
+      ${arrowBottom()}`;
+  },
+
+  /* 17–20: Verdicts */
+  ['verdict-wide']()    { return verdictTpl('Highest forgiveness', 'This investment is forgiving.', { showRecon:false }); },
+  ['verdict-mod']()     { return verdictTpl('Margin of Safety',     'This investment requires discipline.'); },
+  ['verdict-thin']()    { return verdictTpl('Accuracy required',    'This investment requires accuracy.'); },
+  ['verdict-unclear']() { return verdictTpl('Unclear',              'This investment is difficult to assess with confidence.'); },
+
+  /* 21. Kill line + bear case */
+  killline(){
+    return `
+      ${topbar()}
+      <div class="body-scroll">
+        <div class="page">
+          ${tickerCrumb({ step:'Kill Line' })}
+          <div class="field-list">
+            <div>
+              <div class="t-bmd c-white">Kill Line</div>
+              <div class="t-bsm c-2nd" style="margin-top:var(--s8)">Define the specific business signal that would invalidate your thesis.</div>
+              <div class="bracket" style="margin-top:var(--s12)">
+                <span class="c tl"></span><span class="c tr"></span>
+                <span class="c bl"></span><span class="c br"></span>
+                <textarea rows="2" placeholder="e.g. Exit if U.S. store growth flatlines 2+ quarters."></textarea>
+              </div>
+            </div>
+            <div>
+              <div class="t-bmd c-white">Bear Case</div>
+              <div class="t-bsm c-2nd" style="margin-top:var(--s8)">Convince a smart friend not to buy this. This is not pessimism. This is preparation.</div>
+              <div class="bracket" style="margin-top:var(--s12)">
+                <span class="c tl"></span><span class="c tr"></span>
+                <span class="c bl"></span><span class="c br"></span>
+                <textarea rows="3" placeholder="Bear case in plain English…"></textarea>
+              </div>
+            </div>
+          </div>
+          ${aphorism('Discipline is knowing when you’re wrong,\nnot holding forever. Define the signal\nthat breaks your thesis. Set the rule\nnow, while calm, so emotion can’t\nrewrite it.')}
+        </div>
+      </div>
+      ${arrowBottom()}`;
+  },
+
+  /* 22. Primary Thesis Risk */
+  risk(){
+    return `
+      ${topbar()}
+      <div class="body-scroll">
+        <div class="page">
+          ${tickerCrumb({ step:'Kill Line' })}
+          <h1 class="title">Primary Thesis Risk</h1>
+          <div class="field-list">
+            <button class="radio-row"><div class="lbl"><div class="head">Growth stalls</div></div><div class="radio-dot"></div></button>
+            <button class="radio-row"><div class="lbl"><div class="head">Unit economics deteriorate</div></div><div class="radio-dot"></div></button>
+            <button class="radio-row"><div class="lbl"><div class="head">Competitive advantage weakens</div></div><div class="radio-dot"></div></button>
+            <button class="radio-row"><div class="lbl"><div class="head">Capital allocation failure</div></div><div class="radio-dot"></div></button>
+            <button class="radio-row"><div class="lbl"><div class="head">Structural / regulatory change</div></div><div class="radio-dot"></div></button>
+            <button class="radio-row"><div class="lbl"><div class="head">Other</div></div><div class="radio-dot"></div></button>
+          </div>
+          <div>
+            <div class="t-h2 c-white">Trigger Condition</div>
+            <div class="t-bsm c-2nd" style="margin-top:var(--s8)">Short. Factual. No forecasts.</div>
+            <div class="bracket" style="margin-top:var(--s12)">
+              <span class="c tl"></span><span class="c tr"></span>
+              <span class="c bl"></span><span class="c br"></span>
+              <input type="text" placeholder="e.g. U.S. store growth flat 2+ quarters" />
+            </div>
+          </div>
+          <div>
+            <div class="t-h2 c-white">Confidence Level</div>
+            <div class="field-list" style="margin-top:var(--s12)">
+              <button class="radio-row"><div class="lbl"><div class="head">High</div></div><div class="radio-dot"></div></button>
+              <button class="radio-row"><div class="lbl"><div class="head">Medium</div></div><div class="radio-dot"></div></button>
+              <button class="radio-row"><div class="lbl"><div class="head">Low</div></div><div class="radio-dot"></div></button>
+            </div>
+          </div>
+          ${aphorism('Set the rule now, while calm.\n\nEmotion doesn’t get to rewrite it.')}
+        </div>
+      </div>
+      ${arrowBottom()}`;
+  },
+
+  /* 23. Avoid */
+  avoid(){
+    return `
+      ${topbar()}
+      <div class="body-scroll">
+        <div class="page">
+          ${tickerCrumb({ step:'Inversion' })}
+          <h1 class="title">Why might a smart investor avoid this?</h1>
+          <div class="t-bsm c-2nd" style="margin-top:calc(var(--s24) * -1)">One sentence. No essays.</div>
+          <div class="bracket">
+            <span class="c tl"></span><span class="c tr"></span>
+            <span class="c bl"></span><span class="c br"></span>
+            <textarea rows="2" placeholder="e.g. Long-term returns rely on continued expansion."></textarea>
+          </div>
+          <div>
+            <div class="t-h2 c-white">Severity</div>
+            <div class="t-bsm c-2nd" style="margin-top:var(--s8)">Existential = business viability impaired.</div>
+            <div class="field-list" style="margin-top:var(--s12)">
+              <button class="radio-row"><div class="lbl"><div class="head">Existential</div></div><div class="radio-dot"></div></button>
+              <button class="radio-row"><div class="lbl"><div class="head">Material</div></div><div class="radio-dot"></div></button>
+              <button class="radio-row"><div class="lbl"><div class="head">Manageable</div></div><div class="radio-dot"></div></button>
+            </div>
+          </div>
+          ${aphorism('If nothing worries you,\n\nthat’s also a signal.')}
+        </div>
+      </div>
+      ${arrowBottom()}`;
+  },
+
+  /* 24. Bias 1 */
+  bias1(){
+    return `
+      ${topbar()}
+      <div class="body-scroll">
+        <div class="page">
+          ${tickerCrumb({ step:'Biases' })}
+          <h1 class="title">Bear Review 1</h1>
+          <div class="field-list">
+            ${ynRowSub('Confirmation Bias', 'Have I actively looked for information that contradicts my thesis?')}
+            ${ynRowSub('Overconfidence', 'Am I underestimating the probability or impact of being wrong?')}
+            ${ynRowSub('FOMO', 'Do I understand the real economics of the business — not just the story?')}
+          </div>
+          ${aphorism('Great investors don’t eliminate bias,\nthey recognize it. Awareness is the\nfirst form of discipline.')}
+        </div>
+      </div>
+      ${arrowBottom()}`;
+  },
+
+  /* 25. Bias 2 */
+  bias2(){
+    return `
+      ${topbar()}
+      <div class="body-scroll">
+        <div class="page">
+          ${tickerCrumb({ step:'Biases' })}
+          <h1 class="title">Bear Review 2</h1>
+          <div class="field-list">
+            ${ynRowSub('Loss Aversion', 'Am I making this decision for rational reasons, not to avoid short-term pain?')}
+            ${ynRowSub('Anchoring', 'Am I basing this decision on current facts, not past prices or past beliefs?')}
+            ${ynRowSub('Consistency Bias', 'Have I re-evaluated this position objectively, independent of my past decisions?')}
+          </div>
+          ${aphorism('Great investors don’t eliminate bias,\nthey recognize it. Awareness is the\nfirst form of discipline.')}
+        </div>
+      </div>
+      ${arrowBottom()}`;
+  },
+
+  /* 26. Portfolio */
+  portfolio(){
+    return `
+      ${topbar()}
+      <div class="body-scroll">
+        <div class="page">
+          ${tickerCrumb({ step:'Portfolio Role' })}
+          <div class="q-row" style="border-bottom:1px solid var(--c-1000); padding-bottom:var(--s16)">
+            <div class="lbl">Role (Sizing)</div>
+            <div class="t-bmd c-white">Conviction [5–10%]</div>
+          </div>
+          <div>
+            <div class="t-bmd c-white">Why this size?</div>
+            <div class="bracket" style="margin-top:var(--s12)">
+              <span class="c tl"></span><span class="c tr"></span>
+              <span class="c bl"></span><span class="c br"></span>
+              <textarea rows="3" placeholder="One sentence."></textarea>
+            </div>
+          </div>
+          <div>
+            <div class="q-row">
+              <div class="lbl">
+                Drawdown Tolerance
+                <div class="sub">Can you hold 30–50%?</div>
+              </div>
+              <div class="seg">
+                <button class="seg-opt">Yes</button>
+                <button class="seg-opt">No</button>
+                <button class="seg-opt">Unsure</button>
+              </div>
+            </div>
+          </div>
+          ${aphorism('The highest form of intelligence\nis simply being able to tolerate volatility\nwithout selling.')}
+        </div>
+      </div>
+      ${arrowBottom()}`;
+  },
+
+  /* 27. Conviction */
+  conviction(){
+    return `
+      ${topbar()}
+      <div class="body-scroll">
+        <div class="page">
+          ${tickerCrumb({ step:'Conviction' })}
+          <div class="ticker-row" style="align-items:flex-end">
+            <div>
+              <div class="t-h2 c-white">Conviction [ 1–10 ]</div>
+            </div>
+            <div style="text-align:right">
+              <div class="t-bsm c-2nd">Would size</div>
+              <div class="conv-num"><span class="v c-3rd">—</span><span class="max">/10</span></div>
+            </div>
+          </div>
+          <div class="slider" data-touched="0">
+            <div class="track"></div>
+            <div class="knob" style="left:0%"></div>
+          </div>
+          <div class="field-list" style="margin-top:var(--s24)">
+            <div class="q-row">
+              <div class="lbl">Top 3 idea right now?</div>
+              <div class="seg"><button class="seg-opt">Yes</button><button class="seg-opt">No</button></div>
+            </div>
+            <div class="q-row">
+              <div class="lbl">Would you size at 10%+ if capital allowed?</div>
+              <div class="seg"><button class="seg-opt">Yes</button><button class="seg-opt">No</button></div>
+            </div>
+          </div>
+          ${aphorism('Buffett’s punch card:\n20 lifetime slots.  Don’t waste one.')}
+        </div>
+      </div>
+      ${arrowBottom()}`;
+  },
+
+  /* 28. Memo summary */
+  ['memo-summary'](){
+    return `
+      ${topbar()}
+      <div class="body-scroll">
+        <div class="page">
+          ${tickerCrumb({ step:'Confirmation' })}
+          <div>
+            <h1 class="title">Investment Memo</h1>
+            <div class="memo-head" style="margin-top:var(--s12)">
+              <div>
+                <div class="ed">Last Edit:</div>
+                <div class="ts">May 4, 2026</div>
+              </div>
+              <button class="nav-text">Edit</button>
+            </div>
+          </div>
+          <div class="memo-row thin">
+            <div class="k">Add a Note</div>
+            <div class="v">
+              <div class="bracket" style="padding:var(--s12)">
+                <span class="c tl"></span><span class="c tr"></span>
+                <span class="c bl"></span><span class="c br"></span>
+                <textarea rows="3" placeholder="Optional"></textarea>
+              </div>
+            </div>
+          </div>
+          <div class="memo-row thin"><div class="k">Type</div><div class="v">Compounder</div></div>
+          <div class="memo-row thin"><div class="k">Role</div><div class="v">Conviction [5–10%]</div></div>
+          <div class="memo-row thin"><div class="k">Thesis</div><div class="v">Aritzia: U.S. expansion + brand strength driving long-term compounding.</div></div>
+
+          <div class="memo-row">
+            <div class="k">No-Brainer<br>Filter</div>
+            <div class="v"><ul>
+              <li>Top idea</li>
+              <li>Simple to explain</li>
+              <li>Conviction stays even with a big drop.</li>
+            </ul></div>
+          </div>
+          <div class="memo-row">
+            <div class="k">Dealbreaker Check</div>
+            <div class="v"><ul>
+              <li>Multiple dealbreakers</li>
+              <li>Too complex</li>
+              <li>Leverage-dependent</li>
+              <li>Macro-driven, and lacking survival runway.</li>
+            </ul></div>
+          </div>
+
+          <div style="text-align:center; margin-top:var(--s16)">
+            <button class="nav-text muted" data-nav="next-skip">View More ⌄</button>
+          </div>
+        </div>
+      </div>
+      <div class="bottom-zone">
+        <div class="nav-row">
+          <button class="nav-text muted" data-nav="back">→ I’ve Reconsidered</button>
+        </div>
+        ${lpb('Proceed')}
+      </div>`;
+  },
+
+  /* 29. Memo full */
+  ['memo-full'](){
+    return `
+      ${topbar()}
+      <div class="body-scroll">
+        <div class="page">
+          ${tickerCrumb({ step:'Confirmation' })}
+          <div>
+            <h1 class="title">Investment Memo</h1>
+            <div class="memo-head" style="margin-top:var(--s12)">
+              <div>
+                <div class="ed">Last Edit:</div>
+                <div class="ts">May 4, 2026</div>
+              </div>
+              <button class="nav-text">Edit</button>
+            </div>
+          </div>
+          <div class="memo-row thin">
+            <div class="k">Add a Note</div>
+            <div class="v">
+              <div class="bracket" style="padding:var(--s12)">
+                <span class="c tl"></span><span class="c tr"></span>
+                <span class="c bl"></span><span class="c br"></span>
+                <textarea rows="2" placeholder="Optional"></textarea>
+              </div>
+            </div>
+          </div>
+          <div class="memo-row thin"><div class="k">Type</div><div class="v">Compounder</div></div>
+          <div class="memo-row thin"><div class="k">Role</div><div class="v">Conviction [5–10%]</div></div>
+          <div class="memo-row thin"><div class="k">Thesis</div><div class="v">Aritzia: U.S. expansion + brand strength driving long-term compounding.</div></div>
+
+          <div class="memo-row">
+            <div class="k">No-Brainer<br>Filter</div>
+            <div class="v"><ul><li>Top idea</li><li>Simple to explain</li><li>Conviction stays even with a big drop.</li></ul></div>
+          </div>
+          <div class="memo-row">
+            <div class="k">Dealbreaker Check</div>
+            <div class="v"><ul><li>Multiple dealbreakers</li><li>Too complex</li><li>Leverage-dependent</li><li>Macro-driven, and lacking survival runway.</li></ul></div>
+          </div>
+          <div class="memo-row">
+            <div class="k">Business Model</div>
+            <div class="v">Sells premium women’s apparel through owned retail and e-commerce, with a vertically-integrated brand model.</div>
+          </div>
+          <div class="memo-row">
+            <div class="k">Competence</div>
+            <div class="v">I understand the business well enough to evaluate it confidently.</div>
+          </div>
+          <div class="memo-row">
+            <div class="k">Horizon Fit</div>
+            <div class="v">Conviction holds across 2–10+ years. Clear drivers near-term &amp; a visible 5-year path, and believable long-term potential.</div>
+          </div>
+          <div class="memo-row">
+            <div class="k">KPI Checks</div>
+            <div class="v"><ul><li>Revenue growth</li><li>Margin expansion</li><li>Consistent same-store sales</li></ul></div>
+          </div>
+          <div class="memo-row">
+            <div class="k">Break Risks</div>
+            <div class="v"><ul><li>Execution misses</li><li>Margin erosion</li><li>Brand momentum fading</li></ul></div>
+          </div>
+          <div class="memo-row">
+            <div class="k">Moat</div>
+            <div class="v">Strong and improving moat. Main risk is rising competition eroding brand or margins.</div>
+          </div>
+          <div class="memo-row">
+            <div class="k">Management</div>
+            <div class="v">Strong, aligned management with solid capital allocation discipline.</div>
+          </div>
+          <div class="memo-row">
+            <div class="k">Financials</div>
+            <div class="v">Revenue growing, but overall financial strength is mixed with some weak spots.</div>
+          </div>
+          <div class="memo-row">
+            <div class="k">Valuation &amp; MOS</div>
+            <div class="v">At today’s price, this business is clearly below intrinsic value.<br><br>Your margin of safety is wide.</div>
+          </div>
+          <div class="memo-row">
+            <div class="k">Summary</div>
+            <div class="v">Kill line set at two quarters of flat U.S. store growth. The bear case centers on slowing momentum and a weakening U.S. trajectory.</div>
+          </div>
+          <div class="memo-row">
+            <div class="k">Bias Review</div>
+            <div class="v">All key biases were reviewed: confirmation, overconfidence, FOMO, loss aversion, anchoring, and consistency bias, with no major blind spots in the thesis.</div>
+          </div>
+          <div class="memo-row">
+            <div class="k">Portfolio Role</div>
+            <div class="v">Sized at ~7% to balance early-stage upside and execution risk, with tolerance for a 30–50% drawdown.</div>
+          </div>
+          <div class="memo-row">
+            <div class="k">Conviction</div>
+            <div class="v">High conviction at 8/10. A top-3 idea strong enough to justify 10%+ sizing if capital allowed.</div>
+          </div>
+        </div>
+      </div>
+      <div class="bottom-zone">
+        <div class="nav-row">
+          <button class="nav-text muted" data-nav="back">→ I’ve Reconsidered</button>
+        </div>
+        ${lpb('Commit Capital')}
+      </div>`;
+  },
+
+  /* 30. Cooldown */
+  cooldown(){
+    return `
+      ${topbar({ exitOnly:true })}
+      <div class="body-scroll">
+        <div class="cooldown">
+          <div class="label">Days Since Last Trade</div>
+          <div class="val">47 Days</div>
+          <div class="ring"></div>
+        </div>
+      </div>`;
+  }
+
+};
+
+/* helpers used inside templates */
+function ynRow(label, sub){
+  return `
+    <div class="q-row">
+      <div class="lbl">${label}${sub ? `<div class="sub">${sub}</div>` : ''}</div>
+      <div class="seg"><button class="seg-opt">Yes</button><button class="seg-opt">No</button></div>
+    </div>`;
+}
+function ynRowSub(label, sub){ return ynRow(label, sub); }
+function pfRow(label, sub){
+  return `
+    <div class="q-row">
+      <div class="lbl">${label}${sub ? `<div class="sub">${sub}</div>` : ''}</div>
+      <div class="seg"><button class="seg-opt">Pass</button><button class="seg-opt">Flag</button></div>
+    </div>`;
+}
+function kpiRow(label, sub){
+  return `
+    <div>
+      <div class="t-bsm c-2nd">${label}</div>
+      <div class="bracket" style="margin-top:var(--s8)">
+        <span class="c tl"></span><span class="c tr"></span>
+        <span class="c bl"></span><span class="c br"></span>
+        <input type="text" placeholder="${sub}" />
+      </div>
+    </div>`;
+}
+function verdictTpl(crumb, headline, opts={}){
+  const showRecon = opts.showRecon !== false;
+  return `
+    ${topbar()}
+    <div class="body-scroll">
+      <div class="page">
+        ${tickerCrumb({ step:crumb })}
+        <h1 class="title-lg" style="margin-top:var(--s40)">${headline}</h1>
+        <div style="flex:1"></div>
+      </div>
+    </div>
+    <div class="bottom-zone">
+      <div class="nav-row">
+        ${showRecon ? `<button class="nav-text muted" data-nav="back">→ I’ve Reconsidered</button>` : `<span></span>`}
+        <button class="nav-text right" data-nav="next">Proceed</button>
+      </div>
+    </div>`;
+}
+</script>
+
+<script>
+/* ──────────────────────────────────────────────────────
+   Wiring: render screens, drawer, navigation, scaler
+────────────────────────────────────────────────────── */
+const surface = document.getElementById('surface');
+const pageName = document.getElementById('pageName');
+const pageSub  = document.getElementById('pageSub');
+
+// Render every screen as a hidden section so we can swap with .is-active
+function renderAll(){
+  surface.innerHTML = SCREENS.map(s => {
+    const builder = TPL[s.id];
+    const inner = builder ? builder() : `<div style="padding:var(--s40); color:var(--c-700)">[${s.name}]</div>`;
+    // Each screen wrapped to live as one of the swap-targets
+    return `<section class="screen" data-id="${s.id}">${inner}</section>`;
+  }).join('');
+}
+renderAll();
+
+// Drawer
+const drawer = document.getElementById('drawer');
+const drawerBackdrop = document.getElementById('drawerBackdrop');
+const hamburger = document.getElementById('hamburger');
+const drawerClose = document.getElementById('drawerClose');
+const drawerBody = document.getElementById('drawerBody');
+
+function buildDrawer(){
+  const groups = [];
+  let current = null;
+  SCREENS.forEach((s, i) => {
+    if (!current || current.name !== s.group){
+      current = { name:s.group, items:[] };
+      groups.push(current);
+    }
+    current.items.push({ ...s, idx:i });
+  });
+  drawerBody.innerHTML = groups.map(g => `
+    <div class="drawer-group">${g.name}</div>
+    ${g.items.map(it => `
+      <button class="drawer-item" data-go="${it.idx}">
+        <span class="num">${String(it.idx + 1).padStart(2,'0')}</span>
+        <span>${it.name}</span>
+      </button>`).join('')}
+  `).join('');
+}
+buildDrawer();
+
+function openDrawer(){ drawer.classList.add('is-open'); drawerBackdrop.classList.add('is-open'); }
+function closeDrawer(){ drawer.classList.remove('is-open'); drawerBackdrop.classList.remove('is-open'); }
+hamburger.addEventListener('click', openDrawer);
+drawerClose.addEventListener('click', closeDrawer);
+drawerBackdrop.addEventListener('click', closeDrawer);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+
+drawerBody.addEventListener('click', e => {
+  const btn = e.target.closest('[data-go]');
+  if (!btn) return;
+  go(parseInt(btn.dataset.go, 10));
+  closeDrawer();
+});
+
+// Navigation
+let cur = 0;
+function go(i){
+  cur = Math.max(0, Math.min(SCREENS.length - 1, i));
+  const id = SCREENS[cur].id;
+  document.querySelectorAll('.screen').forEach(el => el.classList.remove('is-active'));
+  const el = document.querySelector(`.screen[data-id="${id}"]`);
+  if (el){
+    el.classList.add('is-active');
+    // reset scroll
+    const scroller = el.querySelector('.body-scroll');
+    if (scroller) scroller.scrollTop = 0;
+  }
+  pageName.textContent = SCREENS[cur].name;
+  pageSub.textContent = `${String(cur + 1).padStart(2,'0')} / ${String(SCREENS.length).padStart(2,'0')} · ${SCREENS[cur].sub}`;
+  // active drawer item
+  drawerBody.querySelectorAll('.drawer-item').forEach((b, i) => {
+    b.classList.toggle('is-active', i === cur);
+  });
+  if (typeof refreshLock === 'function') refreshLock();
+}
+
+// Delegate nav buttons
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-nav]');
+  if (!t) return;
+  const action = t.dataset.nav;
+  if (action === 'back')   go(cur - 1);
+  if (action === 'next')   go(cur + 1);
+  if (action === 'next-skip') go(SCREENS.length - 1); // bypass shortcut
+});
+
+// Radio toggle (visual only — no state model on purpose; design records, doesn't reason)
+document.addEventListener('click', e => {
+  const r = e.target.closest('.radio-row[data-radio], .radio-row');
+  if (!r) return;
+  const list = r.parentElement;
+  if (!list || !list.classList.contains('field-list')) {
+    const siblings = r.parentElement.querySelectorAll(':scope > .radio-row');
+    if (siblings.length > 1){
+      siblings.forEach(s => s.classList.remove('is-on'));
+      r.classList.add('is-on');
+    }
+    refreshLock(); return;
+  }
+  list.querySelectorAll('.radio-row').forEach(s => s.classList.remove('is-on'));
+  r.classList.add('is-on');
+  refreshLock();
+});
+
+// Seg (Yes/No/Pass/Flag/etc) toggle within a single .seg
+document.addEventListener('click', e => {
+  const opt = e.target.closest('.seg .seg-opt, .seg .seg-arrow');
+  if (!opt) return;
+  const seg = opt.parentElement;
+  seg.querySelectorAll('.seg-opt, .seg-arrow').forEach(b => b.classList.remove('is-on'));
+  opt.classList.add('is-on');
+  refreshLock();
+});
+
+// Slider — click anywhere on the track to set value 1–10
+document.addEventListener('click', e => {
+  const slider = e.target.closest('.slider');
+  if (!slider) return;
+  const rect = slider.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+  const pct = Math.max(0, Math.min(100, (x / rect.width) * 100));
+  const val = Math.max(1, Math.min(10, Math.round((pct / 100) * 10)));
+  const knob = slider.querySelector('.knob');
+  if (knob) knob.style.left = `${val * 10}%`;
+  slider.dataset.touched = '1';
+  slider.dataset.value = val;
+  const screen = slider.closest('.screen');
+  const numEl = screen && screen.querySelector('.conv-num .v');
+  if (numEl){ numEl.textContent = val; numEl.classList.remove('c-3rd'); }
+  refreshLock();
+});
+
+// Text input changes
+document.addEventListener('input', e => {
+  if (e.target.matches('textarea, input[type="text"]')) refreshLock();
+});
+
+// Validation: per-screen requirement check
+function radiosOk(scope){
+  const lists = [...scope.querySelectorAll('.field-list')].filter(l => l.querySelector(':scope > .radio-row'));
+  return lists.length === 0 || lists.every(l => l.querySelector('.radio-row.is-on'));
+}
+function segsOk(scope){
+  const segs = [...scope.querySelectorAll('.seg')];
+  return segs.length === 0 || segs.every(s => s.querySelector('.seg-opt.is-on, .seg-arrow.is-on'));
+}
+function textsOk(scope, sel='.body-scroll textarea, .body-scroll input[type="text"]'){
+  const ts = [...scope.querySelectorAll(sel)];
+  return ts.length === 0 || ts.every(t => t.value.trim().length > 0);
+}
+function sliderOk(scope){
+  const s = scope.querySelector('.slider');
+  return !s || s.dataset.touched === '1';
+}
+
+const VAL = {
+  classify:    e => radiosOk(e),
+  role:        e => radiosOk(e),
+  thesis:      e => textsOk(e),
+  nobrainer:   e => segsOk(e),
+  dealbreaker: e => segsOk(e),
+  circle1:     e => textsOk(e),
+  circle2:     e => segsOk(e) && textsOk(e),
+  horizon:     e => segsOk(e),
+  evidence:    e => textsOk(e),
+  break:       e => textsOk(e),
+  moat:        e => segsOk(e) && textsOk(e),
+  management:  e => radiosOk(e) && segsOk(e),
+  financials:  e => segsOk(e),
+  value:       e => radiosOk(e),
+  mos:         e => radiosOk(e),
+  killline:    e => textsOk(e),
+  risk:        e => radiosOk(e) && textsOk(e),
+  avoid:       e => textsOk(e) && radiosOk(e),
+  bias1:       e => segsOk(e),
+  bias2:       e => segsOk(e),
+  portfolio:   e => textsOk(e) && segsOk(e),
+  conviction:  e => sliderOk(e) && segsOk(e),
+};
+
+function refreshLock(){
+  const el = document.querySelector('.screen.is-active');
+  if (!el) return;
+  const id = SCREENS[cur].id;
+  const v = VAL[id];
+  const ok = v ? v(el) : true;
+  el.querySelectorAll('.arrow-only[data-nav="next"]').forEach(b => {
+    b.classList.toggle('is-locked', !ok);
+  });
+}
+
+// Keyboard navigation
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT') return;
+  if (e.key === 'ArrowRight') {
+    // Don't advance if locked
+    const el = document.querySelector('.screen.is-active');
+    const v = VAL[SCREENS[cur].id];
+    if (v && !v(el)) return;
+    go(cur + 1);
+  }
+  if (e.key === 'ArrowLeft')  go(cur - 1);
+});
+
+go(0);
+</script>
+</body>
+</html>
